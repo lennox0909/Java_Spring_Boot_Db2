@@ -1,9 +1,59 @@
-# **M2 Mac 全端開發筆記：Spring Boot \+ IBM Db2**
+# **全端開發筆記：Spring Boot \+ IBM Db2**
 
-與目前的 /workspaces 實際目錄結構完全同步，包含了從環境配置、後端 JPA 邏輯到前端 Fetch 串接的所有程式碼。
+- for macOS with Silicon Chip 
+- 與目前的 /workspaces 實際目錄結構完全同步，包含了從環境配置、後端 JPA 邏輯到前端 Fetch 串接的所有程式碼。
 
 ## **1\. 專案完整資料結構樹 (Project Structure)**
 
+```shell
+/workspaces
+├── frontend
+│   ├── index.html  # 介面檔案
+│   ├── main.js     # 邏輯檔案 (Fetch API)
+│   ├── package.json    # Node.js 套件定義
+│   └── package-lock.json   # 套件版本鎖定
+├── pom.xml     # Maven 依賴管理
+├── project_tree.txt      # 目錄結構備份
+├── src  （後端程式碼）
+│   └── main
+│       ├── java
+│       │   └── com
+│       │       └── example
+│       │           └── mysystem
+│       │               ├── controller
+│       │               │   └── UserController.java     # REST API 控制器
+│       │               ├── entity
+│       │               │   ├── Member.java     # 主要使用的 Entity
+│       │               │   └── User.java       # 備用或初始 Entity
+│       │               ├── MySystemApplication.java
+│       │               └── repository
+│       │                   └── MemberRepository.java       # JPA 存取介面
+│       └── resources
+│           └── application.properties      # 資料庫連線配置
+└── target      # 編譯產出目錄 (由 Maven 自動產生)
+    ├── classes
+    │   ├── application.properties
+    │   └── com
+    │       └── example
+    │           └── mysystem
+    │               ├── controller
+    │               │   └── UserController.class
+    │               ├── entity
+    │               │   ├── Member.class
+    │               │   └── User.class
+    │               ├── MySystemApplication.class
+    │               └── repository
+    │                   └── MemberRepository.class
+    ├── generated-sources
+    │   └── annotations
+    ├── maven-status
+    │   └── maven-compiler-plugin
+    │       └── compile
+    │           └── default-compile
+    │               ├── createdFiles.lst
+    │               └── inputFiles.lst
+    └── test-classes
+```
 
 ## **2\. Environment 配置檔案**
 
@@ -32,7 +82,7 @@
 ### **4.2 frontend/main.js**
 
 
-## **5\. 部署與執行步驟 (M2 Mac 專屬)**
+## **5\. 部署與執行步驟**
 
 1. **容器啟動**:  
    * 在 VS Code 按下 `Cmd`+`Shift`+`P` \-\> Dev Containers: Rebuild Container。  
@@ -46,4 +96,3 @@
    * 使用 VS Code 的 **Live Server** 開啟 `frontend/index.html`。  
    * 點擊「新增」測試資料流，並嘗試點擊紅色按鈕執行「刪除」。
 
-**專案紀錄結束。**
