@@ -1,0 +1,9 @@
+node_modules/
+/target/
+/.idea/
+/.vscode/
+*.class
+*.jar
+.DS_Store
+db2_data/
+EOF

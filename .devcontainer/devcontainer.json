@@ -1,0 +1,33 @@
+{
+  "name": "M2 Web System Full Stack Dev",
+  // 指定使用的 Docker Compose 檔案路徑
+  "dockerComposeFile": "docker-compose.yml",
+  // 指定 VS Code 連接到的服務名稱 (需與 docker-compose.yml 內的服務名一致)
+  "service": "app",
+  // 設定容器內的工作目錄
+  "workspaceFolder": "/workspaces",
+  
+  // VS Code 介面與外掛程式自動化配置
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",            // Java 核心外掛包 (包含 Language Support, Debugger)
+        "vmware.vscode-spring-boot-dashboard", // Spring Boot 管理面板
+        "dbaeumer.vscode-eslint",              // JavaScript 語法檢查
+        "esbenp.prettier-vscode",              // 程式碼格式化工具
+        "ms-azuretools.vscode-docker",         // Docker 管理工具
+        "vscjava.vscode-maven"                 // Maven 管理外掛
+      ]
+    }
+  },
+
+  // 使用預設的 vscode 使用者身分登入，避免權限衝突
+  "remoteUser": "vscode",
+
+  // 核心安裝指令：透過 Linux 指令強制安裝所有開發工具
+  // 1. 移除過期的 Yarn 來源以避免 apt-get update 失敗
+  // 2. 安裝 Java 17 JDK 與 Maven
+  // 3. 安裝網路測試工具 (ping, netcat) 用於檢測 Db2 連線
+  // 4. 安裝 Node.js 與 npm (LTS 版本) 用於前端開發
+  "postCreateCommand": "sudo rm -f /etc/apt/sources.list.d/yarn.list && sudo apt-get update && sudo apt-get install -y openjdk-17-jdk maven iputils-ping netcat curl && curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash - && sudo apt-get install -y nodejs"
+}

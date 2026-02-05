@@ -1,0 +1,29 @@
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/java:17-bullseye
+    platform: linux/arm64 
+    volumes:
+      - ..:/workspaces:cached
+    depends_on:
+      - db2
+    user: vscode
+    command: sleep infinity
+
+  db2:
+    image: icr.io/db2_community/db2
+    platform: linux/amd64
+    container_name: db2_database
+    hostname: db2server  # 加入固定主機名有助於實例配置
+    privileged: true
+    environment:
+      - LICENSE=accept
+      - DB2INST1_PASSWORD=password
+      - DBNAME=testdb
+      - PERSISTENT_HOME=false # 開發環境建議先關閉持久化以確保啟動成功
+    ports:
+      - "50000:50000"
+    # 給予充足資源預算
+    deploy:
+      resources:
+        limits:
+          memory: 4G

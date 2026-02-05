@@ -1,0 +1,5 @@
+com/example/mysystem/entity/User.class
+com/example/mysystem/MySystemApplication.class
+com/example/mysystem/entity/Member.class
+com/example/mysystem/repository/MemberRepository.class
+com/example/mysystem/controller/UserController.class

@@ -1,0 +1,47 @@
+/workspaces
+├── frontend
+│   ├── index.html  # 介面檔案
+│   ├── main.js     # 邏輯檔案 (Fetch API)
+│   ├── package.json    # Node.js 套件定義
+│   └── package-lock.json   # 套件版本鎖定
+├── pom.xml     # Maven 依賴管理
+├── project_tree.txt      # 目錄結構備份
+├── src  （後端程式碼）
+│   └── main
+│       ├── java
+│       │   └── com
+│       │       └── example
+│       │           └── mysystem
+│       │               ├── controller
+│       │               │   └── UserController.java     # REST API 控制器
+│       │               ├── entity
+│       │               │   ├── Member.java     # 主要使用的 Entity
+│       │               │   └── User.java       # 備用或初始 Entity
+│       │               ├── MySystemApplication.java
+│       │               └── repository
+│       │                   └── MemberRepository.java       # JPA 存取介面
+│       └── resources
+│           └── application.properties      # 資料庫連線配置
+└── target      # 編譯產出目錄 (由 Maven 自動產生)
+    ├── classes
+    │   ├── application.properties
+    │   └── com
+    │       └── example
+    │           └── mysystem
+    │               ├── controller
+    │               │   └── UserController.class
+    │               ├── entity
+    │               │   ├── Member.class
+    │               │   └── User.class
+    │               ├── MySystemApplication.class
+    │               └── repository
+    │                   └── MemberRepository.class
+    ├── generated-sources
+    │   └── annotations
+    ├── maven-status
+    │   └── maven-compiler-plugin
+    │       └── compile
+    │           └── default-compile
+    │               ├── createdFiles.lst
+    │               └── inputFiles.lst
+    └── test-classes

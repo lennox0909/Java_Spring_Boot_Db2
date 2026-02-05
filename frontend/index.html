@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Db2 成員管理系統 - CRUD 完整版</title>
+    <style>
+        /* 基礎樣式設定 */
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            max-width: 800px; 
+            margin: 40px auto; 
+            padding: 0 20px;
+            line-height: 1.6; 
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        h1 { color: #0062ff; border-bottom: 3px solid #0062ff; padding-bottom: 10px; text-align: center; }
+        
+        /* 表單容器 */
+        .form-container {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #444; }
+        input { 
+            padding: 12px; 
+            width: 100%; 
+            box-sizing: border-box; 
+            border: 1px solid #ddd; 
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus { border-color: #0062ff; outline: none; }
+        
+        /* 按鈕群組 */
+        .button-group { display: flex; gap: 10px; }
+        .btn {
+            padding: 12px 24px; 
+            cursor: pointer; 
+            border: none; 
+            border-radius: 6px; 
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-add { background: #0062ff; color: white; flex: 2; }
+        .btn-add:hover { background: #004ecc; transform: translateY(-1px); }
+        
+        .btn-cancel { background: #6e7881; color: white; flex: 1; display: none; }
+        .btn-cancel:hover { background: #5a6268; }
+
+        /* 清單樣式 */
+        #memberList { margin-top: 30px; }
+        h3 { color: #444; border-left: 5px solid #0062ff; padding-left: 10px; }
+        
+        .member-item { 
+            background: #ffffff; 
+            padding: 20px; 
+            margin-bottom: 15px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #eee;
+        }
+        .member-info strong { font-size: 1.1em; color: #111; }
+        .member-info p { margin: 5px 0 0; color: #666; font-size: 0.95em; }
+        .member-info small { color: #999; font-family: monospace; }
+
+        /* 操作按鈕 */
+        .btn-edit {
+            background: #ffc107;
+            color: #212529;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 8px;
+            font-weight: 600;
+        }
+        .btn-edit:hover { background: #e0a800; }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn-delete:hover { background: #c82333; }
+
+        /* 響應式微調 */
+        @media (max-width: 600px) {
+            .member-item { flex-direction: column; align-items: flex-start; }
+            .member-actions { margin-top: 15px; width: 100%; display: flex; }
+            .member-actions button { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>成員管理系統</h1>
+    <p style="text-align: center; color: #666;">技術棧：HTML5 / Spring Boot / IBM Db2 / Docker</p>
+    
+    <div class="form-container">
+        <input type="hidden" id="memberId"> 
+        
+        <div class="form-group">
+            <label for="name">成員姓名</label>
+            <input type="text" id="name" placeholder="請輸入姓名">
+        </div>
+        
+        <div class="form-group">
+            <label for="email">電子郵件 (Email)</label>
+            <input type="email" id="email" placeholder="example@mail.com">
+        </div>
+        
+        <div class="button-group">
+            <button id="submitBtn" class="btn btn-add" onclick="handleSubmit()">新增成員</button>
+            <button id="cancelBtn" class="btn btn-cancel" onclick="resetForm()">取消編輯</button>
+        </div>
+    </div>
+
+    <div id="memberList">
+        <h3>目前成員清單</h3>
+        <div id="listContainer">
+            <p style="color: #999;">正在連線至後端容器，請稍候...</p>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
